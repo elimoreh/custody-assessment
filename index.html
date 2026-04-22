@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Best Interest of the Child — Custody Assessment</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ─── WELCOME SCREEN ─── -->
+    <section id="screen-welcome" class="screen active">
+      <div class="hero">
+        <div class="hero-icon">⚖️</div>
+        <h1>Best Interest of the Child</h1>
+        <p class="subtitle">A comprehensive, evidence-based tool to help evaluate custody arrangements by weighing the factors courts and child-development experts consider most important.</p>
+        <div class="disclaimer-box">
+          <strong>Important Notice:</strong> This tool is for educational and informational purposes only. It does not constitute legal advice. Always consult a licensed family law attorney and, when appropriate, a licensed mental-health professional before making custody decisions.
+        </div>
+        <button class="btn btn-primary btn-lg" onclick="App.start()">Begin Assessment</button>
+      </div>
+    </section>
+
+    <!-- ─── PROGRESS BAR ─── -->
+    <header id="assessment-header" class="hidden">
+      <div class="header-inner">
+        <div class="header-title">Best Interest Assessment</div>
+        <div class="progress-container">
+          <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+          <span id="progress-label" class="progress-label">Step 1 of 7</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ─── STEP 1: CHILD INFORMATION ─── -->
+    <section id="screen-1" class="screen step-screen">
+      <div class="card">
+        <div class="step-badge">Step 1 of 7</div>
+        <h2>Child Information</h2>
+        <p class="step-desc">Tell us about the child or children involved. If multiple children, answer for the child with the most complex needs or answer for the group as a whole.</p>
+
+        <div class="field-group">
+          <label>How many children are involved?</label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="num_children" value="1" /><span>1</span></label>
+            <label class="radio-card"><input type="radio" name="num_children" value="2" /><span>2</span></label>
+            <label class="radio-card"><input type="radio" name="num_children" value="3+" /><span>3 or more</span></label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Age of the youngest child</label>
+          <select name="youngest_age">
+            <option value="">Select…</option>
+            <option value="infant">0–2 (infant/toddler)</option>
+            <option value="preschool">3–5 (preschool)</option>
+            <option value="early_school">6–9 (early school age)</option>
+            <option value="tween">10–12 (tween)</option>
+            <option value="teen">13–17 (teen)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label>Does any child have special medical or developmental needs?</label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="special_needs" value="none" /><span>No special needs</span></label>
+            <label class="radio-card"><input type="radio" name="special_needs" value="mild" /><span>Mild (manageable)</span></label>
+            <label class="radio-card"><input type="radio" name="special_needs" value="moderate" /><span>Moderate (ongoing care)</span></label>
+            <label class="radio-card"><input type="radio" name="special_needs" value="significant" /><span>Significant (intensive care)</span></label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Is the child currently enrolled in school?</label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="in_school" value="yes" /><span>Yes</span></label>
+            <label class="radio-card"><input type="radio" name="in_school" value="no" /><span>No / too young</span></label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Does the child have strong friendships or community ties?</label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="social_ties" value="strong" /><span>Strong ties</span></label>
+            <label class="radio-card"><input type="radio" name="social_ties" value="moderate" /><span>Moderate ties</span></label>
+            <label class="radio-card"><input type="radio" name="social_ties" value="weak" /><span>Few ties</span></label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Has the child expressed a preference about living arrangements? <span class="hint">(Consider age appropriateness)</span></label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="child_pref" value="parent1" /><span>Prefers Parent 1</span></label>
+            <label class="radio-card"><input type="radio" name="child_pref" value="parent2" /><span>Prefers Parent 2</span></label>
+            <label class="radio-card"><input type="radio" name="child_pref" value="equal" /><span>Equal / no preference</span></label>
+            <label class="radio-card"><input type="radio" name="child_pref" value="too_young" /><span>Too young / N/A</span></label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Are siblings being kept together in this arrangement?</label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="siblings_together" value="yes" /><span>Yes / only child</span></label>
+            <label class="radio-card"><input type="radio" name="siblings_together" value="partial" /><span>Partially (some split)</span></label>
+            <label class="radio-card"><input type="radio" name="siblings_together" value="no" /><span>No (siblings separated)</span></label>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn btn-secondary" onclick="App.goWelcome()">Back</button>
+          <button class="btn btn-primary" onclick="App.next(1)">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── STEP 2: PARENT 1 ─── -->
+    <section id="screen-2" class="screen step-screen">
+      <div class="card">
+        <div class="step-badge">Step 2 of 7</div>
+        <h2>Parent 1 Profile</h2>
+        <p class="step-desc">Rate Parent 1 on each factor. Answer as honestly and objectively as possible.</p>
+
+        <div class="section-label">Living Environment</div>
+
+        <div class="field-group">
+          <label>Housing stability <span class="hint">(owns/long-term lease vs. uncertain)</span></label>
+          <div class="scale-group" data-name="p1_housing"></div>
+        </div>
+
+        <div class="field-group">
+          <label>Neighborhood safety</label>
+          <div class="scale-group" data-name="p1_neighborhood"></div>
+        </div>
+
+        <div class="field-group">
+          <label>Child has / would have own bedroom or adequate private space</label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="p1_own_room" value="5" /><span>Own room</span></label>
+            <label class="radio-card"><input type="radio" name="p1_own_room" value="3" /><span>Shared room (acceptable)</span></label>
+            <label class="radio-card"><input type="radio" name="p1_own_room" value="1" /><span>Inadequate space</span></label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Proximity to child's school <span class="hint">(shorter commute = better)</span></label>
+          <div class="scale-group" data-name="p1_school_prox"></div>
+        </div>
+
+        <div class="section-label">Parenting Capacity</div>
+
+        <div class="field-group">
+          <label>Emotional bond between parent and child</label>
+          <div class="scale-group" data-name="p1_bond"></div>
+        </div>
+
+        <div class="field-group">
+          <label>Involvement in child's education (school meetings, homework, etc.)</label>
+          <div class="scale-group" data-name="p1_education_inv"></div>
+        </div>
+
+        <div class="field-group">
+          <label>Involvement in child's healthcare (appointments, medication management)</label>
+          <div class="scale-group" data-name="p1_health_inv"></div>
+        </div>
+
+        <div class="field-group">
+          <label>Emotional responsiveness and nurturing ability</label>
+          <div class="scale-group" data-name="p1_nurturing"></div>
+        </div>
+
+        <div class="field-group">
+          <label>Consistency in providing daily routines (meals, bedtime, structure)</label>
+          <div class="scale-group" data-name="p1_routine"></div>
+        </div>
+
+        <div class="section-label">Financial &amp; Employment Stability</div>
+
+        <div class="field-group">
+          <label>Employment stability and income reliability</label>
+          <div class="scale-group" data-name="p1_financial"></div>
+        </div>
+
+        <div class="field-group">
+          <label>Work schedule flexibility for child's needs</label>
+          <div class="scale-group" data-name="p1_schedule_flex"></div>
+        </div>
+
+        <div class="field-group">
+          <label>Quality childcare availability when parent is working</label>
+          <div class="scale-group" data-name="p1_childcare"></div>
+        </div>
+
+        <div class="section-label">Health &amp; Safety</div>
+
+        <div class="field-group">
+          <label>Physical health of parent</label>
+          <div class="scale-group" data-name="p1_phys_health"></div>
+        </div>
+
+        <div class="field-group">
+          <label>Mental health stability</label>
+          <div class="scale-group" data-name="p1_mental_health"></div>
+        </div>
+
+        <div class="field-group">
+          <label>History of substance abuse</label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="p1_substance" value="5" /><span>No history</span></label>
+            <label class="radio-card"><input type="radio" name="p1_substance" value="3" /><span>Past issues, in recovery</span></label>
+            <label class="radio-card"><input type="radio" name="p1_substance" value="1" /><span>Active concern</span></label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>History of domestic violence or abuse</label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="p1_dv" value="5" /><span>No history</span></label>
+            <label class="radio-card"><input type="radio" name="p1_dv" value="2" /><span>Past incident(s), resolved</span></label>
+            <label class="radio-card"><input type="radio" name="p1_dv" value="0" /><span>Active concern / ongoing</span></label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Criminal history</label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="p1_criminal" value="5" /><span>None</span></label>
+            <label class="radio-card"><input type="radio" name="p1_criminal" value="3" /><span>Minor / old record</span></label>
+            <label class="radio-card"><input type="radio" name="p1_criminal" value="1" /><span>Significant record</span></label>
+          </div>
+        </div>
+
+        <div class="section-label">Support Network</div>
+
+        <div class="field-group">
+          <label>Extended family support nearby (grandparents, aunts/uncles, etc.)</label>
+          <div class="scale-group" data-name="p1_family_support"></div>
+        </div>
+
+        <div class="field-group">
+          <label>Community involvement (church, neighbors, social network)</label>
+          <div class="scale-group" data-name="p1_community"></div>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn btn-secondary" onclick="App.back(2)">← Back</button>
+          <button class="btn btn-primary" onclick="App.next(2)">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── STEP 3: PARENT 2 ─── -->
+    <section id="screen-3" class="screen step-screen">
+      <div class="card">
+        <div class="step-badge">Step 3 of 7</div>
+        <h2>Parent 2 Profile</h2>
+        <p class="step-desc">Rate Parent 2 on each factor using the same criteria as Parent 1.</p>
+
+        <div class="section-label">Living Environment</div>
+
+        <div class="field-group">
+          <label>Housing stability</label>
+          <div class="scale-group" data-name="p2_housing"></div>
+        </div>
+
+        <div class="field-group">
+          <label>Neighborhood safety</label>
+          <div class="scale-group" data-name="p2_neighborhood"></div>
+        </div>
+
+        <div class="field-group">
+          <label>Child has / would have own bedroom or adequate private space</label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="p2_own_room" value="5" /><span>Own room</span></label>
+            <label class="radio-card"><input type="radio" name="p2_own_room" value="3" /><span>Shared room (acceptable)</span></label>
+            <label class="radio-card"><input type="radio" name="p2_own_room" value="1" /><span>Inadequate space</span></label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Proximity to child's school</label>
+          <div class="scale-group" data-name="p2_school_prox"></div>
+        </div>
+
+        <div class="section-label">Parenting Capacity</div>
+
+        <div class="field-group">
+          <label>Emotional bond between parent and child</label>
+          <div class="scale-group" data-name="p2_bond"></div>
+        </div>
+
+        <div class="field-group">
+          <label>Involvement in child's education</label>
+          <div class="scale-group" data-name="p2_education_inv"></div>
+        </div>
+
+        <div class="field-group">
+          <label>Involvement in child's healthcare</label>
+          <div class="scale-group" data-name="p2_health_inv"></div>
+        </div>
+
+        <div class="field-group">
+          <label>Emotional responsiveness and nurturing ability</label>
+          <div class="scale-group" data-name="p2_nurturing"></div>
+        </div>
+
+        <div class="field-group">
+          <label>Consistency in providing daily routines</label>
+          <div class="scale-group" data-name="p2_routine"></div>
+        </div>
+
+        <div class="section-label">Financial &amp; Employment Stability</div>
+
+        <div class="field-group">
+          <label>Employment stability and income reliability</label>
+          <div class="scale-group" data-name="p2_financial"></div>
+        </div>
+
+        <div class="field-group">
+          <label>Work schedule flexibility for child's needs</label>
+          <div class="scale-group" data-name="p2_schedule_flex"></div>
+        </div>
+
+        <div class="field-group">
+          <label>Quality childcare availability when parent is working</label>
+          <div class="scale-group" data-name="p2_childcare"></div>
+        </div>
+
+        <div class="section-label">Health &amp; Safety</div>
+
+        <div class="field-group">
+          <label>Physical health of parent</label>
+          <div class="scale-group" data-name="p2_phys_health"></div>
+        </div>
+
+        <div class="field-group">
+          <label>Mental health stability</label>
+          <div class="scale-group" data-name="p2_mental_health"></div>
+        </div>
+
+        <div class="field-group">
+          <label>History of substance abuse</label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="p2_substance" value="5" /><span>No history</span></label>
+            <label class="radio-card"><input type="radio" name="p2_substance" value="3" /><span>Past issues, in recovery</span></label>
+            <label class="radio-card"><input type="radio" name="p2_substance" value="1" /><span>Active concern</span></label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>History of domestic violence or abuse</label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="p2_dv" value="5" /><span>No history</span></label>
+            <label class="radio-card"><input type="radio" name="p2_dv" value="2" /><span>Past incident(s), resolved</span></label>
+            <label class="radio-card"><input type="radio" name="p2_dv" value="0" /><span>Active concern / ongoing</span></label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Criminal history</label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="p2_criminal" value="5" /><span>None</span></label>
+            <label class="radio-card"><input type="radio" name="p2_criminal" value="3" /><span>Minor / old record</span></label>
+            <label class="radio-card"><input type="radio" name="p2_criminal" value="1" /><span>Significant record</span></label>
+          </div>
+        </div>
+
+        <div class="section-label">Support Network</div>
+
+        <div class="field-group">
+          <label>Extended family support nearby</label>
+          <div class="scale-group" data-name="p2_family_support"></div>
+        </div>
+
+        <div class="field-group">
+          <label>Community involvement</label>
+          <div class="scale-group" data-name="p2_community"></div>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn btn-secondary" onclick="App.back(3)">← Back</button>
+          <button class="btn btn-primary" onclick="App.next(3)">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── STEP 4: CO-PARENTING ─── -->
+    <section id="screen-4" class="screen step-screen">
+      <div class="card">
+        <div class="step-badge">Step 4 of 7</div>
+        <h2>Co-Parenting &amp; Relationship Dynamics</h2>
+        <p class="step-desc">These factors affect how well both parents can cooperate in the child's interest.</p>
+
+        <div class="field-group">
+          <label>Quality of communication between the parents</label>
+          <div class="scale-group" data-name="co_communication"></div>
+        </div>
+
+        <div class="field-group">
+          <label>Level of conflict between the parents</label>
+          <div class="scale-group-inverse" data-name="co_conflict"></div>
+        </div>
+
+        <div class="field-group">
+          <label>Parent 1's willingness to support child's relationship with Parent 2</label>
+          <div class="scale-group" data-name="co_p1_support_p2"></div>
+        </div>
+
+        <div class="field-group">
+          <label>Parent 2's willingness to support child's relationship with Parent 1</label>
+          <div class="scale-group" data-name="co_p2_support_p1"></div>
+        </div>
+
+        <div class="field-group">
+          <label>History of parental alienation attempts</label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="co_alienation" value="none" /><span>None observed</span></label>
+            <label class="radio-card"><input type="radio" name="co_alienation" value="mild_p1" /><span>Mild — by Parent 1</span></label>
+            <label class="radio-card"><input type="radio" name="co_alienation" value="mild_p2" /><span>Mild — by Parent 2</span></label>
+            <label class="radio-card"><input type="radio" name="co_alienation" value="serious_p1" /><span>Serious — by Parent 1</span></label>
+            <label class="radio-card"><input type="radio" name="co_alienation" value="serious_p2" /><span>Serious — by Parent 2</span></label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Compliance history with previous court/custody orders</label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="co_compliance" value="both" /><span>Both comply</span></label>
+            <label class="radio-card"><input type="radio" name="co_compliance" value="p1_issues" /><span>Parent 1 has issues</span></label>
+            <label class="radio-card"><input type="radio" name="co_compliance" value="p2_issues" /><span>Parent 2 has issues</span></label>
+            <label class="radio-card"><input type="radio" name="co_compliance" value="both_issues" /><span>Both have issues</span></label>
+            <label class="radio-card"><input type="radio" name="co_compliance" value="na" /><span>No prior orders</span></label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Geographic distance between parent households</label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="co_distance" value="close" /><span>Same neighborhood / &lt;15 min</span></label>
+            <label class="radio-card"><input type="radio" name="co_distance" value="moderate" /><span>Same city / 15–45 min</span></label>
+            <label class="radio-card"><input type="radio" name="co_distance" value="far" /><span>Different city / 45+ min</span></label>
+            <label class="radio-card"><input type="radio" name="co_distance" value="very_far" /><span>Different state / country</span></label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Does either parent have plans to relocate?</label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="co_relocation" value="none" /><span>Neither plans to move</span></label>
+            <label class="radio-card"><input type="radio" name="co_relocation" value="p1" /><span>Parent 1 plans to relocate</span></label>
+            <label class="radio-card"><input type="radio" name="co_relocation" value="p2" /><span>Parent 2 plans to relocate</span></label>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn btn-secondary" onclick="App.back(4)">← Back</button>
+          <button class="btn btn-primary" onclick="App.next(4)">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── STEP 5: CHILD WELLBEING ─── -->
+    <section id="screen-5" class="screen step-screen">
+      <div class="card">
+        <div class="step-badge">Step 5 of 7</div>
+        <h2>Child's Wellbeing &amp; Current Status</h2>
+        <p class="step-desc">Describe the child's current emotional and developmental state.</p>
+
+        <div class="field-group">
+          <label>Child's current emotional stability</label>
+          <div class="scale-group" data-name="cw_emotional"></div>
+        </div>
+
+        <div class="field-group">
+          <label>Child's academic performance / developmental progress</label>
+          <div class="scale-group" data-name="cw_academic"></div>
+        </div>
+
+        <div class="field-group">
+          <label>Child is currently receiving mental health support (therapy, counseling)</label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="cw_therapy" value="not_needed" /><span>Not needed / thriving</span></label>
+            <label class="radio-card"><input type="radio" name="cw_therapy" value="receiving" /><span>Yes, in counseling</span></label>
+            <label class="radio-card"><input type="radio" name="cw_therapy" value="needed_not_getting" /><span>Needed but not receiving</span></label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Child participates in extracurricular activities (sports, arts, clubs)</label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="cw_activities" value="active" /><span>Yes, actively involved</span></label>
+            <label class="radio-card"><input type="radio" name="cw_activities" value="some" /><span>Somewhat involved</span></label>
+            <label class="radio-card"><input type="radio" name="cw_activities" value="none" /><span>Not involved</span></label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Religious / cultural continuity importance to the family</label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="cw_religion" value="high" /><span>Very important</span></label>
+            <label class="radio-card"><input type="radio" name="cw_religion" value="moderate" /><span>Somewhat important</span></label>
+            <label class="radio-card"><input type="radio" name="cw_religion" value="low" /><span>Not a factor</span></label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Child's relationship with extended family on Parent 1's side</label>
+          <div class="scale-group" data-name="cw_p1_extended"></div>
+        </div>
+
+        <div class="field-group">
+          <label>Child's relationship with extended family on Parent 2's side</label>
+          <div class="scale-group" data-name="cw_p2_extended"></div>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn btn-secondary" onclick="App.back(5)">← Back</button>
+          <button class="btn btn-primary" onclick="App.next(5)">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── STEP 6: RISK FACTORS ─── -->
+    <section id="screen-6" class="screen step-screen">
+      <div class="card">
+        <div class="step-badge">Step 6 of 7</div>
+        <h2>Risk Factors &amp; Special Circumstances</h2>
+        <p class="step-desc">These are critical safety considerations that may significantly affect the recommendation.</p>
+
+        <div class="field-group">
+          <label>Has there been a Child Protective Services (CPS) investigation?</label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="risk_cps" value="none" /><span>No investigation</span></label>
+            <label class="radio-card"><input type="radio" name="risk_cps" value="unfounded_p1" /><span>Unfounded — involved Parent 1</span></label>
+            <label class="radio-card"><input type="radio" name="risk_cps" value="unfounded_p2" /><span>Unfounded — involved Parent 2</span></label>
+            <label class="radio-card"><input type="radio" name="risk_cps" value="founded_p1" /><span>Founded — involved Parent 1</span></label>
+            <label class="radio-card"><input type="radio" name="risk_cps" value="founded_p2" /><span>Founded — involved Parent 2</span></label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Is there an active restraining order or protection order?</label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="risk_restraining" value="none" /><span>No orders</span></label>
+            <label class="radio-card"><input type="radio" name="risk_restraining" value="against_p1" /><span>Against Parent 1</span></label>
+            <label class="radio-card"><input type="radio" name="risk_restraining" value="against_p2" /><span>Against Parent 2</span></label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>New partner in either household — impact on child</label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="risk_new_partner" value="none" /><span>No new partners</span></label>
+            <label class="radio-card"><input type="radio" name="risk_new_partner" value="positive_p1" /><span>Parent 1 — positive influence</span></label>
+            <label class="radio-card"><input type="radio" name="risk_new_partner" value="positive_p2" /><span>Parent 2 — positive influence</span></label>
+            <label class="radio-card"><input type="radio" name="risk_new_partner" value="concern_p1" /><span>Parent 1 — concern</span></label>
+            <label class="radio-card"><input type="radio" name="risk_new_partner" value="concern_p2" /><span>Parent 2 — concern</span></label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Parental gatekeeping (one parent unreasonably restricting access)</label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="risk_gatekeeping" value="none" /><span>Not an issue</span></label>
+            <label class="radio-card"><input type="radio" name="risk_gatekeeping" value="p1" /><span>Parent 1 gatekeeping</span></label>
+            <label class="radio-card"><input type="radio" name="risk_gatekeeping" value="p2" /><span>Parent 2 gatekeeping</span></label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Financial weaponization (withholding support / using money as leverage)</label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="risk_financial_abuse" value="none" /><span>Not an issue</span></label>
+            <label class="radio-card"><input type="radio" name="risk_financial_abuse" value="p1" /><span>Parent 1 issue</span></label>
+            <label class="radio-card"><input type="radio" name="risk_financial_abuse" value="p2" /><span>Parent 2 issue</span></label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Military deployment or long-term travel obligations</label>
+          <div class="radio-group">
+            <label class="radio-card"><input type="radio" name="risk_deployment" value="none" /><span>Not applicable</span></label>
+            <label class="radio-card"><input type="radio" name="risk_deployment" value="p1" /><span>Affects Parent 1</span></label>
+            <label class="radio-card"><input type="radio" name="risk_deployment" value="p2" /><span>Affects Parent 2</span></label>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn btn-secondary" onclick="App.back(6)">← Back</button>
+          <button class="btn btn-primary" onclick="App.next(6)">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── STEP 7: CONFIRM ─── -->
+    <section id="screen-7" class="screen step-screen">
+      <div class="card">
+        <div class="step-badge">Step 7 of 7</div>
+        <h2>Review &amp; Calculate</h2>
+        <p class="step-desc">You're almost done. Review the checklist below, then click <strong>Calculate Recommendation</strong> to see your results.</p>
+
+        <div id="review-checklist" class="review-checklist"></div>
+
+        <div class="field-group">
+          <label>Any additional notes or context <span class="hint">(optional — will appear in your report)</span></label>
+          <textarea name="notes" rows="4" placeholder="e.g. child has stated fear of one parent, ongoing litigation, pending relocation hearing…"></textarea>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn btn-secondary" onclick="App.back(7)">← Back</button>
+          <button class="btn btn-primary btn-lg" onclick="App.calculate()">Calculate Recommendation ⚖️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── RESULTS ─── -->
+    <section id="screen-results" class="screen step-screen">
+      <div class="card results-card">
+        <div id="results-content"></div>
+        <div class="nav-row" style="justify-content:center;gap:1rem;margin-top:2rem;">
+          <button class="btn btn-secondary" onclick="App.restart()">Start Over</button>
+          <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+        </div>
+        <div class="disclaimer-box" style="margin-top:1.5rem;">
+          This assessment is for educational guidance only and does not constitute legal advice. Results are based solely on the information provided and cannot account for all circumstances. Consult a licensed family law attorney and, when warranted, a child psychologist.
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /#app -->
+
+  <script src="app.js"></script>
+</body>
+</html>
